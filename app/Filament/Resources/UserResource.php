@@ -18,6 +18,7 @@ use Filament\Tables\Actions\ExportAction;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Facades\Hash;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Support\AchievementPoints;
 
@@ -63,6 +64,20 @@ class UserResource extends Resource
                         Forms\Components\Placeholder::make('achievement_balance')
                             ->label('Текущий баланс')
                             ->content(fn (?User $record): string => $record ? AchievementPoints::balance($record) . ' баллов' : '0 баллов'),
+                    ])
+                    ->columnSpanFull()
+                    ->hidden(fn (?User $record) => $record === null),
+
+                Forms\Components\Section::make('Смена пароля')
+                    ->schema([
+                        TextInput::make('password')
+                            ->label('Новый пароль')
+                            ->password()
+                            ->revealable()
+                            ->minLength(8)
+                            ->dehydrated(fn (?string $state): bool => filled($state))
+                            ->dehydrateStateUsing(fn (string $state): string => Hash::make($state))
+                            ->helperText('Оставьте поле пустым, если пароль менять не нужно.'),
                     ])
                     ->columnSpanFull()
                     ->hidden(fn (?User $record) => $record === null),
