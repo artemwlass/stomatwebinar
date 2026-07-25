@@ -251,7 +251,15 @@
         <img src="{{ public_path('certificate/images/seal.png') }}" alt="" class="seal">
         <div class="director">Директор Тищенко Марина Юріївна</div>
 
-        <div class="points">2 години@if ($result->webinar->bpr_points), {{ $result->webinar->bpr_points }} балів БПР@endif</div>
+        @php
+            $certificateHours = (int) ($result->webinar->certificate_hours ?: 2);
+            $hoursLabel = match (true) {
+                $certificateHours % 10 === 1 && $certificateHours % 100 !== 11 => 'година',
+                in_array($certificateHours % 10, [2, 3, 4], true) && ! in_array($certificateHours % 100, [12, 13, 14], true) => 'години',
+                default => 'годин',
+            };
+        @endphp
+        <div class="points">{{ $certificateHours }} {{ $hoursLabel }}@if ($result->webinar->bpr_points), {{ $result->webinar->bpr_points }} балів БПР@endif</div>
         <img src="{{ public_path('certificate/images/line-3.png') }}" alt="" class="line-points">
 
         <div class="issued">Видано: {{ $issuedNextDayAt }}</div>

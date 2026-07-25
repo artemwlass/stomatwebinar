@@ -129,6 +129,13 @@ class WebinarResource extends Resource
                                 Forms\Components\TextInput::make('time')->label('Время в корзине')->required(),
                                 Forms\Components\TextInput::make('certificate_course_id')
                                     ->label('Идентификатор курса'),
+                                Forms\Components\TextInput::make('certificate_hours')
+                                    ->label('Количество часов в сертификате')
+                                    ->numeric()
+                                    ->integer()
+                                    ->minValue(0)
+                                    ->default(2)
+                                    ->suffix('год.'),
                                 Forms\Components\TextInput::make('bpr_points')
                                     ->label('Количество баллов')
                                     ->numeric()
