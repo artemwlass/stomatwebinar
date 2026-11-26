@@ -47,6 +47,8 @@ window.initPhoneMasks = function initPhoneMasks() {
     };
 
     const initPhoneInput = (input) => {
+        if (window.intlTelInputGlobals?.getInstance(input)) return;
+
         const iti = window.intlTelInput(input, {
             initialCountry: "ua",
             geoIpLookup: function (callback) {
@@ -73,7 +75,9 @@ window.initPhoneMasks = function initPhoneMasks() {
         if (iti.getSelectedCountryData().iso2 === "ua") {
             $(input).inputmask({ mask: "+38(099)999-99-99", showMaskOnHover: false });
         } else {
-            input.value = '+' + iti.getSelectedCountryData().dialCode;
+            if (!input.value.trim()) {
+                input.value = '+' + iti.getSelectedCountryData().dialCode;
+            }
             $(input).inputmask({ mask: "+999999999999", showMaskOnHover: false });
         }
 

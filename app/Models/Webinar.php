@@ -24,6 +24,15 @@ class Webinar extends Model
         return $this->hasOne(Group::class);
     }
 
+    public function getPackageContentsAttribute(): string
+    {
+        if (filled($this->package_description)) {
+            return $this->package_description;
+        }
+
+        return $this->seriesWebinars->pluck('title')->implode("\n");
+    }
+
     // Вебинары в серии
     public function seriesWebinars()
     {

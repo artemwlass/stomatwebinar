@@ -39,7 +39,7 @@ class Payment extends Component
                     'name' => $item->name,
                     'price' => $item->price,
                     'quantity' => $item->qty,
-                    'group_id' => $item->model->group->id,
+                    'group_id' => $item->options->is_series ? null : $item->model->group->id,
                     'is_preorder' => $item->model->is_preorder,
                     'is_series' => $item->options->is_series,
                     'user_id' => auth()->id(),

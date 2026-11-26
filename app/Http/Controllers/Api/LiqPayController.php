@@ -115,7 +115,7 @@ class LiqPayController extends Controller
                     if ($value['is_series'] == true) {
                         $series = Webinar::with('seriesWebinars.group')->find($value['id']);
 
-                        OrderWebinars::create([
+                        $packageOrderWebinar = OrderWebinars::create([
                             'order_id' => $order->id,
                             'user_id' => $value['user_id'],
                             'webinar_id' => $value['id'],
@@ -124,20 +124,19 @@ class LiqPayController extends Controller
 
                         if ($series) {
                             foreach ($series->seriesWebinars as $webinar) {
-                                if ($webinar->group) {
-                                    $groupId = $webinar->group->id;
+                                $group = $webinar->group()->firstOrCreate([], ['name' => $webinar->title]);
+                                $groupId = $group->id;
 
-                                    $existingGroupUser = GroupUser::where('group_id', $groupId)
-                                        ->where('user_id', $value['user_id'])
-                                        ->first();
+                                $existingGroupUser = GroupUser::where('group_id', $groupId)
+                                    ->where('user_id', $value['user_id'])
+                                    ->first();
 
-                                    if (!$existingGroupUser) {
-                                        GroupUser::create([
-                                            'group_id' => $groupId,
-                                            'user_id' => $value['user_id'],
-                                            'closed_webinar_date' => now()->addDays(31)->format('Y-m-d')
-                                        ]);
-                                    }
+                                if (!$existingGroupUser) {
+                                    GroupUser::create([
+                                        'group_id' => $groupId,
+                                        'user_id' => $value['user_id'],
+                                        'closed_webinar_date' => now()->addDays(31)->format('Y-m-d')
+                                    ]);
                                 }
                             }
                         }
@@ -151,7 +150,7 @@ class LiqPayController extends Controller
                         );
 
                         try {
-                            event(new SendOrderEmail($order));
+                            event(new SendOrderEmail($order, $packageOrderWebinar));
                         } catch (\Symfony\Component\Mailer\Exception\TransportException $e) {
                             Log::error("Ошибка отправки почты: " . $e->getMessage());
                         }

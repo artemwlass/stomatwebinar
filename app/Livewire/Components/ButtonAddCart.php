@@ -4,7 +4,7 @@ namespace App\Livewire\Components;
 
 
 use App\Models\Webinar;
-use Gloudemans\Shoppingcart\Facades\Cart;
+use App\Support\WebinarCart;
 use Livewire\Component;
 
 class ButtonAddCart extends Component
@@ -14,24 +14,8 @@ class ButtonAddCart extends Component
 
     public function store()
     {
-        $exists = Cart::search(function ($cartItem, $rowId) {
-            return (int) $cartItem->id === (int) $this->webinar_id;
-        })->isNotEmpty();
-
-        if (! $exists) {
-            $webinar = Webinar::findOrFail($this->webinar_id);
-
-            Cart::add(
-                $webinar->id,
-                $webinar->title,
-                1,
-                $webinar->price,
-                ['date' => $webinar->date, 'time' => $webinar->time, 'is_series' => (bool) $webinar->is_series_webinars]
-            )->associate('\App\Models\Webinar');
-
-            $this->dispatch('cartUpdated');
-        }
-
+        WebinarCart::add(Webinar::findOrFail($this->webinar_id));
+        $this->dispatch('cartUpdated');
         $this->dispatch('openCart');
     }
 

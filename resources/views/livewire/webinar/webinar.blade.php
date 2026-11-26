@@ -26,7 +26,11 @@
 
         </div>
 
+        @if ($webinar->is_series_webinars)
+            @include('livewire.webinar.partials.package')
+        @endif
         @foreach ($webinar->content as $item)
+            @continue($webinar->is_series_webinars && in_array($item['type'], [0, 10]))
             @switch($item['type'])
                 @case(0)
                     <livewire:webinar.components.main-first-block :webinar="$item" :webinar_id="$webinar->id"/>

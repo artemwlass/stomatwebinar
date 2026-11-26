@@ -80,6 +80,16 @@ class Tarif extends Component
         $this->selectedCategory = $category;
     }
 
+    public function addToCart(int $webinarId)
+    {
+        $package = Webinar::where('is_active', true)
+            ->where('is_series_webinars', true)->findOrFail($webinarId);
+        \App\Support\WebinarCart::add($package);
+        session()->flash('open_package_cart', true);
+
+        return redirect()->route('webinar.show', $package->slug);
+    }
+
     public function render()
     {
         SEOMeta::setTitle('Пакетні пропозиції');

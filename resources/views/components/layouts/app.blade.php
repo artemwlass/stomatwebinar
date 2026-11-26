@@ -524,8 +524,15 @@
 <div class="modal fade orderModal" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
     <livewire:components.cart/>
 </div>
-<script src="{{asset('assets/js/index.js')}}"></script>
+<script src="{{ asset('assets/js/index.js') }}?v={{ filemtime(public_path('assets/js/index.js')) }}"></script>
 <script src="{{asset('assets/js/bootstrap.bundle.min.js')}}"></script>
+@if (session()->pull('open_package_cart', false))
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('orderModal')).show();
+        });
+    </script>
+@endif
 
 <script src="{{asset('assets/js/swiper-bundle.min.js')}}"></script>
 <link rel="stylesheet" href="{{asset('assets/css/swiper-bundle.min.css')}}">

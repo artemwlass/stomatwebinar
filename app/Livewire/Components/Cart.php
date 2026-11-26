@@ -29,6 +29,11 @@ class Cart extends Component
 
     public function mount()
     {
+        $user = Auth::user();
+        $this->name = $user?->name ?? '';
+        $this->surname = $user?->surname ?? '';
+        $this->email = $user?->email ?? '';
+        $this->phone = $user?->phone ?? '';
         $this->appliedPromoCode = session('cart_promo_code');
         $this->promoCode = $this->appliedPromoCode ?? '';
     }

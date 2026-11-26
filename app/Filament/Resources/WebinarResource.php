@@ -91,6 +91,12 @@ class WebinarResource extends Resource
                                     ->columnSpanFull()
                                     ->options(\App\Models\Webinar::where('is_active', true)->pluck('title', 'id'))
                                     ->relationship('seriesWebinars', 'title'),
+                                Forms\Components\Textarea::make('package_description')
+                                    ->label('Описание состава пакета')
+                                    ->helperText('Показывается в карточке пакета и корзине. Можно вписать состав вручную, по одному вебинару на строку. Если пусто — используются названия выбранных вебинаров. Название пакета задаётся в поле «Название», стоимость — в поле «Цена в корзине».')
+                                    ->rows(5)
+                                    ->columnSpanFull()
+                                    ->visible(fn (Forms\Get $get) => (bool) $get('is_series_webinars')),
                             ])
                             ->columns(2),
 

@@ -14,9 +14,13 @@
                                     <h6>
                                         {{$item->name}}
                                     </h6>
+                                    @if($item->options->is_series)
+                                        <p style="white-space: pre-line">{{ $item->options->description }}</p>
+                                    @else
                                     <p>
                                         {{$item->options->date}} - {{$item->options->time}}
                                     </p>
+                                    @endif
                                 </div>
                                 <div class="item-price">
                                     <p>
@@ -90,19 +94,19 @@
                     <form class="order-form">
                         <div class="mb-4">
                             <!-- Input for customer name -->
-                            <input placeholder="Ваше ім'я" type="text" class="form-control" id="name" name="name" required>
+                            <input placeholder="Ваше ім'я" type="text" class="form-control" id="name" name="name" value="{{ $name }}" wire:model="name" required>
                         </div>
                         <div class="mb-4">
                             <!-- Input for customer name -->
-                            <input placeholder="Ваше прiзвище" type="text" class="form-control" id="surname" name="name" required>
+                            <input placeholder="Ваше прiзвище" type="text" class="form-control" id="surname" name="surname" value="{{ $surname }}" wire:model="surname" required>
                         </div>
                         <div class="mb-4">
                             <!-- Input for customer email -->
-                            <input placeholder="Ваша пошта" type="email" class="form-control" id="email" name="email" required>
+                            <input placeholder="Ваша пошта" type="email" class="form-control" id="email" name="email" value="{{ $email }}" wire:model="email" required>
                         </div>
                         <div class="mb-4" wire:ignore>
                             <!-- Input for customer phone -->
-                            <input placeholder="Ваш телефон" type="tel" class="form-control" id="phone" name="phone" required>
+                            <input placeholder="Ваш телефон" type="tel" class="form-control" id="phone" name="phone" value="{{ $phone }}" required>
                         </div>
                         <!-- Add more product details if needed -->
                         <button type="submit" class="btn btn-success">Замовити</button>
@@ -138,19 +142,19 @@
                         <form class="order-form">
                             <div class="mb-4">
                                 <!-- Input for customer name -->
-                                <input placeholder="Ваше ім'я" type="text" class="form-control" id="name" name="name" required>
+                                <input placeholder="Ваше ім'я" type="text" class="form-control" id="name" name="name" value="{{ $name }}" wire:model="name" required>
                             </div>
                             <div class="mb-4">
                                 <!-- Input for customer name -->
-                                <input placeholder="Ваше прiзвище" type="text" class="form-control" id="surname" name="name" required>
+                                <input placeholder="Ваше прiзвище" type="text" class="form-control" id="surname" name="surname" value="{{ $surname }}" wire:model="surname" required>
                             </div>
                             <div class="mb-4">
                                 <!-- Input for customer email -->
-                                <input placeholder="Ваша пошта" type="email" class="form-control" id="email" name="email" required>
+                                <input placeholder="Ваша пошта" type="email" class="form-control" id="email" name="email" value="{{ $email }}" wire:model="email" required>
                             </div>
                             <div class="mb-4" wire:ignore>
                                 <!-- Input for customer phone -->
-                                <input placeholder="Ваш телефон" type="tel" class="form-control" id="phone" name="phone" required>
+                                <input placeholder="Ваш телефон" type="tel" class="form-control" id="phone" name="phone" value="{{ $phone }}" required>
                             </div>
                             <!-- Add more product details if needed -->
                             <button type="submit" class="btn btn-success" disabled>Замовити</button>
@@ -196,7 +200,7 @@
         @this.dispatch('formOrder', { formData: formData });
 
             // Очистка формы
-            form.reset();
+            // Keep entered profile details visible if validation fails.
         });
     })
 </script>

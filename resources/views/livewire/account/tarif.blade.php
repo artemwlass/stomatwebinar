@@ -116,6 +116,7 @@
                                     </div>
                                     <div class="tarif-card__body">
                                         <h3>{{ $webinar->title }}</h3>
+                                        <div class="text" style="white-space: pre-line">{{ $webinar->package_contents }}</div>
                                         @if (! empty($webinar->display_lecturers))
                                             <div class="text">
                                                 <div class="alerts">
@@ -136,7 +137,7 @@
                                                 <b>{{ $webinar->formatted_price }}</b>
                                             @endif
                                         </div>
-                                        <a href="{{ route('webinar.show', $webinar->slug) }}" class="main-btn">Сплатити</a>
+                                        <button type="button" wire:click="addToCart({{ $webinar->id }})" wire:loading.attr="disabled" class="main-btn">Сплатити</button>
                                     </div>
                                 </div>
                             @empty
